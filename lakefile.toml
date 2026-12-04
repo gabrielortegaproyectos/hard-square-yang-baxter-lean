@@ -1,0 +1,15 @@
+name = "project"
+defaultTargets = ["Project"]
+
+# Mathlib pinned by commit, the one tagged v4.32.2, matching lean-toolchain.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "905b95818eb32af7874a58b427f50c1711a5e96c"
+
+# `globs = ["Paper.*"]` builds every .lean file under Paper/, including any
+# that Paper.lean does not import.
+[[lean_lib]]
+name = "Project"
+roots = ["Paper"]
+globs = ["Paper.*"]

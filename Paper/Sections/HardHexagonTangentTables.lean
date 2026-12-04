@@ -1,0 +1,2 @@
+import Paper.Sections.HardHexagonTangentDot6
+import Paper.Sections.HardHexagonTangentDot8

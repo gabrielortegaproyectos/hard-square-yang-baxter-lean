@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite the paper (see references) and this software."
+type: software
+title: "Lean formalization of 'Hard hexagons, hard squares and Yang-Baxter families of face weights'"
+authors:
+  - family-names: Ortega
+    given-names: Gabriel
+    orcid: "https://orcid.org/0009-0000-8110-7448"
+    affiliation: "Centro de Investigación Avanzada en Educación (CIAE), Instituto de Estudios Avanzados en Educación (IE), Universidad de Chile; Diagnostika Labs"
+  - family-names: Peña-Ancavil
+    given-names: Eliecer
+    affiliation: "Diagnostika Labs; Universidad Bernardo O'Higgins"
+abstract: >-
+  A Lean 4 formalization, built on Mathlib, of results of the paper "Hard
+  hexagons, hard squares and Yang-Baxter families of face weights"
+  (arXiv:2611.06780): the local obstruction to analytic face Yang-Baxter
+  families through hard squares on the binary alphabet and on the four-height
+  path A_4, the classification of height encodings of hard squares without
+  hidden heights, the polynomial certificates, the results of the appendices,
+  and part of the computer-assisted transfer-matrix and inversion statements.
+  The README lists what is formalized and what is not.
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/gabrielortegaproyectos/hard-square-yang-baxter-lean"
+keywords:
+  - hard-square model
+  - hard-hexagon model
+  - Yang-Baxter equation
+  - Lean 4
+  - Mathlib
+  - formal verification
+references:
+  - type: article
+    status: preprint
+    title: "Hard hexagons, hard squares and Yang-Baxter families of face weights"
+    authors:
+      - family-names: Ortega
+        given-names: Gabriel
+        orcid: "https://orcid.org/0009-0000-8110-7448"
+      - family-names: Peña-Ancavil
+        given-names: Eliecer
+    year: 2026
+    url: "https://arxiv.org/abs/2611.06780"
+    identifiers:
+      - type: other
+        value: "arXiv:2611.06780"

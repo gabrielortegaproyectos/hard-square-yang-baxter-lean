@@ -1,0 +1,59 @@
+name: Lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build, kernel replay and axioms
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No sorry, admit, native_decide or axiom declarations in the sources
+        run: |
+          set -euo pipefail
+          if grep -RInE '\b(sorry|admit|native_decide)\b' Paper Paper.lean; then
+            echo "::error::sorry, admit or native_decide found"
+            exit 1
+          fi
+          if grep -RInE '^\s*(private\s+|protected\s+)?axiom\s' Paper Paper.lean; then
+            echo "::error::axiom declaration found"
+            exit 1
+          fi
+          echo "Checked $(find Paper -name '*.lean' | wc -l) files under Paper/ and Paper.lean."
+
+      # lake build --wfail turns every warning, including "declaration uses 'sorry'",
+      # into an error. leanchecker replays the compiled declarations in the kernel.
+      - name: lake build --wfail and leanchecker
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          build-args: --wfail
+          use-mathlib-cache: "true"
+          leanchecker: "true"
+          leanchecker-args: "-v Paper"
+
+      - name: Axioms of the formalized statements
+        run: |
+          set -euo pipefail
+          lake env lean scripts/PrintAxioms.lean | tee axioms-output.txt
+          python3 scripts/check_axioms.py scripts/PrintAxioms.lean axioms-output.txt | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the axiom report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: axioms-output
+          path: axioms-output.txt
+          if-no-files-found: ignore
