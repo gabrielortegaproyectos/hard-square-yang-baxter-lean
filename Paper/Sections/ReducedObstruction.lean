@@ -95,7 +95,7 @@ theorem encodes_nonempty {H : Type*} [Fintype H] (A : Alphabet H) (hA : Encodes 
   obtain ⟨h⟩ := (Nat.card_pos_iff.mp he).1
   exact ⟨h.val (0,0)⟩
 
-/-- Corollary 3.5 for arbitrary reduced encodings, without a hidden
+/-- Corollary 5.2 for arbitrary reduced encodings, without a hidden
     connectedness assumption or a fibre-sum statement for disconnected unions. -/
 theorem no_reduced_analytic_presentation {H : Type*} [Fintype H]
     (A : Alphabet H) (hA : Encodes A) (hR : Reduced A) {U : Set ℂ}

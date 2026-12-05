@@ -13,8 +13,7 @@ squares without hidden heights. Most of the finite statements around them are al
 formalized. Some computer-assisted statements are formalized only in part; they are listed
 in [What is not formalized](#what-is-not-formalized-or-is-formalized-in-a-weaker-form).
 
-Statement numbers follow the version of the paper submitted to J. Phys. A. The first arXiv
-version, titled *A local Yang–Baxter obstruction for the hard-square model*, numbers some of
+Statement numbers follow the revised version of the paper. The first arXiv version, titled *A local Yang–Baxter obstruction for the hard-square model*, numbers some of
 them differently; see [Numbering in arXiv v1](#numbering-in-arxiv-v1).
 
 ## What is formalized
@@ -38,7 +37,7 @@ All declarations are in the namespace `Paper`. The file in the third column is u
 |---|---|
 | Theorem 1 and Theorem 3.4 (local obstruction), binary alphabet | `HeightModel.no_binary_analytic_presentation` |
 | Theorem 1 and Theorem 3.4, A₄, including staggered weights with two sublattice activities and the fibre-sum version | `HeightModel.no_four_analytic_presentation` |
-| Corollary 3.5 (reduced encodings) | `HeightModel.no_reduced_analytic_presentation` |
+| Corollary 5.2 (reduced encodings) | `HeightModel.no_reduced_analytic_presentation` |
 | Theorem 2 (classification of height encodings), connected case | `HeightModel.connected_classification_full` |
 | Theorem 2, every reduced encoding is a disjoint union of binary and A₄ components | `HeightModel.reduced_component_partition` |
 
@@ -51,7 +50,7 @@ All declarations are in the namespace `Paper`. The file in the third column is u
 | Theorem 3.1 (binary certificate), identity (3.8) | `Certificates.binary_certificate` |
 | Remark 3.2 (orientations and scalar factors) | `Support.scalar_identity`, `Support.scalar_auxiliary_from_fyb`, `Support.rho_eq_one`, `Support.rotate_fyb`, `Support.rotate_pure`, `Support.no_full_auxiliaries_middle`, `Support.no_full_auxiliaries_first`, `Support.no_full_auxiliaries_last` |
 | Theorem 3.3 (certificate on A₄), identity (3.17) | `Certificates.a4_certificate` |
-| Remark 3.6 (Baxter's surface meets the pure line only at zero activity; limit statement) | `BaxterSurface.pure_line`, `BaxterSurface.activity_tendsto_zero` |
+| Remark 3.5 (Baxter's surface meets the pure line only at zero activity; limit statement) | `BaxterSurface.pure_line`, `BaxterSurface.activity_tendsto_zero` |
 | Proposition B.1 (presentations) | `HeightModel.binary_presentations_iff`, `HeightModel.four_presentations_iff`, `HeightModel.pure_binary_presents`, `HeightModel.pure_four_presents` |
 | Proposition B.2 (fibre sums) | `HeightModel.fibre_sums_pure` |
 | Remark B.3 (inversions on A₄): return map, rescaling of the sublattice activities, an infinite orbit | `InversionA4.lifted_blocks_BC`, `InversionA4.lifted_blocks_AD`, `InversionA4.type_coordinates_BC`, `InversionA4.type_coordinates_AD`, `InversionA4.subActivity_BC`, `InversionA4.subActivity_AD`, `InversionA4.complement_product`, `InversionA4.cycle_product`, `InversionA4.state_return`, `InversionA4.actual_reciprocal`, `InversionA4.return_unstaggered`, `InversionA4.actual_orbit_injective` |
@@ -104,10 +103,10 @@ The modules `OriginalChecks`, `OriginalChecksExact`, `OriginalChecksBridges` and
   and corner factors of product one is not a single Lean theorem. Lean proves the action on
   the reduced coordinates and the normal form of a face weight by a scalar, corner factors
   and its reduced coordinates (`InversionGroup.corner_form`).
-- **Remark 3.6.** The algebraic facts are formalized. The identification of {F = 0} with
+- **Remark 3.5.** The algebraic facts are formalized. The identification of {F = 0} with
   Baxter's solvable diagonal model is cited, not formalized, and so is the integrability of
   hard hexagons and of the RSOS models used in Section 3.4.
-- **Remark 5.3** (transfer matrices of the lift) and **Remark A.1** (uniformity) are not
+- **Remark 5.4** (transfer matrices of the lift) and **Remark A.1** (uniformity) are not
   formalized as stated. Theorem 2 is formalized with the uniformity hypothesis of
   Definition 5.1, as stated in the paper.
 - **Definition 2.1** is formalized for scalar face weights, which is the setting of every
@@ -182,20 +181,21 @@ To cite this formalization, use [`CITATION.cff`](CITATION.cff) (GitHub shows it 
 
 ## Numbering in arXiv v1
 
-| This repository (J. Phys. A version) | arXiv v1 |
+| This repository (revised version of the paper) | arXiv v1 |
 |---|---|
-| Theorem 1, Theorem 2 | Theorem 2, Theorem 1 |
-| Theorem 2 (classification) | Proposition 2.5 |
+| Theorem 1 | Theorem 2 |
+| Theorem 2 (classification of height encodings) | Theorem 1 and Proposition 2.5 |
 | Example 2.3, Definitions 2.4, 2.5 | Example 2.4, Definitions 2.7, 2.8 |
 | Lemma 2.6, Example 2.7 | Lemma 2.12, Example 2.13 |
-| Section 4: Propositions 4.1, 4.2, Remark 4.3, Proposition 4.4 | Section 5: Propositions 5.1, 5.2, Remark 5.3, Proposition 5.4 |
-| Definition 5.1, Remarks 5.2, 5.3 | Definition 2.3, Remarks 2.6, 2.11 |
-| Propositions B.1, B.2, Remark B.3 | Propositions 2.9, 2.10, Remark 5.5 |
-| Appendix C: Theorem C.1, Corollary C.2, Proposition C.3 | Section 4: Theorem 4.1, Corollary 4.2, Proposition 4.3 |
+| Remark 3.5 | Remark 3.6 |
+| Definition 5.1, Corollary 5.2, Remarks 5.3, 5.4 | Definition 2.3, Corollary 3.5, Remarks 2.6, 2.11 |
+| Propositions B.1, B.2 | Propositions 2.9, 2.10 |
+| Appendix C: Theorem C.1, Corollary C.2, Proposition C.3, equations (C.1), (C.2) | Section 4: Theorem 4.1, Corollary 4.2, Proposition 4.3, equations (4.1), (4.2) |
 | Appendix D: Theorem D.1, Proposition D.2, equations (D.1)–(D.3) | Theorem 3.7, Proposition 3.8, equations (3.19)–(3.21) |
 
-Definitions 2.1 and 2.2, Theorems 3.1, 3.3 and 3.4, Remarks 3.2 and 3.6, Corollary 3.5 and
-equations (2.1)–(2.6) and (3.1)–(3.18) have the same numbers in both versions.
+Definitions 2.1 and 2.2, Theorems 3.1, 3.3 and 3.4, Remark 3.2 and equations (2.1)–(2.6)
+and (3.1)–(3.18) have the same numbers in both versions. Section 4 (Propositions 4.1, 4.2
+and 4.4, Remark 4.3) and Remarks A.1 and B.3 are not in arXiv v1.
 
 ## AI assistance
 

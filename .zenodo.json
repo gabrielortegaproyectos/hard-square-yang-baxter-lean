@@ -1,11 +1,12 @@
 {
   "title": "Lean formalization of 'Hard hexagons, hard squares and Yang-Baxter families of face weights'",
   "upload_type": "software",
-  "description": "<p>A Lean 4 formalization, built on Mathlib, of results of the paper <em>Hard hexagons, hard squares and Yang-Baxter families of face weights</em> by Gabriel Ortega and Eliecer Peña-Ancavil (arXiv:2611.06780): the local obstruction to analytic face Yang-Baxter families through hard squares on the binary alphabet and on the four-height path A<sub>4</sub>, the classification of height encodings of hard squares without hidden heights, the polynomial certificates, the results of the appendices, and part of the computer-assisted transfer-matrix and inversion statements. The README lists, statement by statement, what is formalized and what is not. The formalization assumes no result beyond Lean and Mathlib.</p>",
+  "version": "1.0.0",
+  "description": "<p>A Lean 4 formalization, built on Mathlib, of results of the paper <em>Hard hexagons, hard squares and Yang-Baxter families of face weights</em> by Gabriel Ortega and Eliecer Peña-Ancavil (arXiv:2611.06780): the local obstruction to analytic face Yang-Baxter families through hard squares on the binary alphabet and on the four-height path A<sub>4</sub>, the classification of height encodings of hard squares without hidden heights, the polynomial certificates, the results of the appendices, and part of the computer-assisted transfer-matrix and inversion statements. The README lists, statement by statement, what is formalized and what is not. The formalization assumes no result beyond Lean and Mathlib. Statement numbers follow the revised version of the paper; the first arXiv version, titled <em>A local Yang-Baxter obstruction for the hard-square model</em>, numbers some of them differently, as the README explains.</p>",
   "creators": [
     {
       "name": "Ortega, Gabriel",
-      "affiliation": "Universidad de Chile; Diagnostika Labs",
+      "affiliation": "Centro de Investigación Avanzada en Educación (CIAE), Instituto de Estudios Avanzados en Educación (IE), Universidad de Chile; Diagnostika Labs",
       "orcid": "0009-0000-8110-7448"
     },
     {

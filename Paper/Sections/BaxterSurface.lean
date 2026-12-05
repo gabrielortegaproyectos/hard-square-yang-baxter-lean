@@ -11,7 +11,7 @@ theorem pure_line {K : Type*} [Field K] (z : K) :
   rw [baxter_Y_one]
   simp
 
-/-- The limiting assertion of Remark 3.6, for any filter and normed field
+/-- The limiting assertion of Remark 3.5, for any filter and normed field
     (in particular complex sequences). No convergence of the activity is assumed. -/
 theorem activity_tendsto_zero {ι K : Type*} [NormedField K]
     {l : Filter ι} (z X Y : ι → K)

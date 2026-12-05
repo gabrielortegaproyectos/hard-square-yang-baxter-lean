@@ -165,7 +165,7 @@ theorem hard_hexagon_coordinates {K : Type*} [Field K] (z : K) (hz : z ≠ 0) :
     delta1 (hardHexagon z) = 0 ∧ delta2 (hardHexagon z) ≠ 0 := by
   simp [coordX, coordY, delta1, delta2, hardHexagon, hz]
 
-/-- Baxter's polynomial F of Remark 3.6, in the coordinates X, Y of the paper. -/
+/-- Baxter's polynomial F of Remark 3.5, in the coordinates X, Y of the paper. -/
 def baxterF {K : Type*} [CommRing K] (z X Y : K) : K :=
   z * X * Y * (X * Y - X - Y) - (X - 1) * (Y - 1)
 
