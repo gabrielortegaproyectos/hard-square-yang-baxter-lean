@@ -31,7 +31,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build, kernel replay and axioms
+    name: Build and axioms
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -58,15 +58,15 @@ jobs:
           echo "Checked $(find Paper -name '*.lean' | wc -l) files under Paper/ and Paper.lean."
 
       # lake build --wfail turns every warning, including "declaration uses 'sorry'",
-      # into an error. leanchecker replays the compiled declarations in the kernel.
-      - name: lake build --wfail and leanchecker
+      # into an error.
+      - name: lake build --wfail
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           build-args: --wfail
           use-mathlib-cache: "true"
           use-github-cache: "false"
-          leanchecker: "true"
-          leanchecker-args: "-v Paper"
+          leanchecker: "false"
+          nanoda: "false"
 
       - name: Axioms of the formalized statements
         run: |

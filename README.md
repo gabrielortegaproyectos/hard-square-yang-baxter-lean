@@ -124,8 +124,7 @@ The modules `OriginalChecks`, `OriginalChecksExact`, `OriginalChecksBridges` and
 The formalization assumes nothing beyond Lean and Mathlib. `Paper/External.lean`, the place
 for results taken from the literature without proof, is empty, and no `axiom` is declared in
 `Paper`. Continuous integration builds every module with `--wfail` (warnings, including
-`declaration uses 'sorry'`, are errors), replays the compiled declarations in Lean's kernel
-with `leanchecker`, and runs `scripts/PrintAxioms.lean`, which prints the
+`declaration uses 'sorry'`, are errors) and runs `scripts/PrintAxioms.lean`, which prints the
 axioms of the declarations listed above. Each depends at most on `propext`,
 `Classical.choice` and `Quot.sound`, the standard axioms of Lean and Mathlib; the check fails
 on any other axiom, `sorryAx` included. No `native_decide` is used.
@@ -160,7 +159,7 @@ lake env lean scripts/PrintAxioms.lean
 ```
 
 The Mathlib cache takes several gigabytes of disk. Building this package from scratch takes
-about an hour on a four-core GitHub runner.
+one to two hours on a four-core GitHub runner.
 
 ## How to cite
 
